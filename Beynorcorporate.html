@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beynor Corporation creates original games, inventive software, and interactive digital experiences.">
+  <meta name="theme-color" content="#090912">
+  <title>Beynor Corporation — Games & Software Innovation</title>
+  <style>
+    :root {
+      --ink: #0b0a12;
+      --forest: #151321;
+      --gold: #a78bfa;
+      --gold-light: #d8ccff;
+      --cream: #f1efff;
+      --white: #ffffff;
+      --line: rgba(17, 16, 13, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f7f4e8;
+      background: #090912;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      width: min(1180px, calc(100% - 48px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      padding: 8px 10px 8px 22px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      background: rgba(11,10,18,.84);
+      backdrop-filter: blur(16px);
+      color: white;
+      box-shadow: 0 14px 44px rgba(0,0,0,.2);
+      animation: nav-arrive .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #090909;
+      animation: float-in 1s .2s cubic-bezier(.2,.8,.2,1) both, frame-glow 5s 1.2s ease-in-out infinite alternate;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .nav-links a:not(.nav-cta) { transition: color .2s ease; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold-light); }
+
+    .nav-cta {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--ink);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(167,139,250,.32); }
+
+    .hero {
+      min-height: 720px;
+      padding: 178px 0 78px;
+      color: white;
+      background:
+        radial-gradient(ellipse at 82% 43%, rgba(84,207,255,.13), transparent 26%),
+        radial-gradient(ellipse at 14% 82%, rgba(167,139,250,.16), transparent 32%),
+        linear-gradient(135deg, #090912 0%, #13111f 68%, #1c1830 100%);
+      overflow: hidden;
+    }
+    .hero .eyebrow,
+    .hero h1,
+    .hero-copy,
+    .hero .actions {
+      animation: rise-in .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .hero h1 { animation-delay: .1s; }
+    .hero-copy { animation-delay: .2s; }
+    .hero .actions { animation-delay: .3s; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: 52px;
+    }
+    .hero .eyebrow { color: #aeeaff; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 26px;
+      font-size: clamp(58px, 7vw, 92px);
+      line-height: .91;
+      letter-spacing: -.065em;
+    }
+
+    h1 em {
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 34px;
+      color: rgba(255,255,255,.72);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .actions { display: flex; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--gold); color: var(--ink); }
+    .button-secondary { border-color: rgba(255,255,255,.22); color: white; }
+
+    .orbital {
+      position: relative;
+      width: 440px;
+      aspect-ratio: 1;
+      margin-inline: auto;
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: 28px;
+      overflow: hidden;
+      background: #090912;
+      box-shadow: 0 30px 100px rgba(0,0,0,.38), 0 0 70px rgba(84,207,255,.08);
+    }
+
+    .orbital-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #090912;
+      opacity: .84;
+      animation: image-breathe 12s ease-in-out infinite alternate;
+    }
+
+    .orbital::before, .orbital::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(167,139,250,.2);
+    }
+    .orbital::before { inset: 48px; animation: ring-turn 40s linear infinite; }
+    .orbital::after { inset: 108px; background: rgba(84,207,255,.08); animation: ring-turn 28s linear infinite reverse; }
+
+    .orbital-label {
+      position: absolute;
+      z-index: 4;
+      padding: 10px 13px;
+      border: 1px solid rgba(174,234,255,.24);
+      border-radius: 999px;
+      background: rgba(9,9,18,.76);
+      color: #d8f6ff;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+      animation: label-float 4s ease-in-out infinite alternate;
+    }
+    .orbital-label-one { top: 17%; right: 7%; }
+    .orbital-label-two { bottom: 17%; left: 7%; animation-delay: -2s; }
+
+    .core {
+      position: absolute;
+      z-index: 2;
+      inset: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #b7a3ff, #66d9ff);
+      color: var(--ink);
+      box-shadow: 0 0 80px rgba(84,207,255,.26);
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .node {
+      position: absolute;
+      z-index: 3;
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(174,234,255,.26);
+      border-radius: 18px;
+      background: rgba(14,17,34,.82);
+      color: #b8edff;
+      font-family: Georgia, serif;
+      font-size: 26px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+    .node-a { top: 8px; left: 180px; }
+    .node-b { top: 188px; right: -18px; }
+    .node-c { bottom: 12px; left: 92px; }
+    .node-d { bottom: 104px; left: -28px; }
+
+    .stats {
+      margin-top: 86px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,.13);
+    }
+    .stat {
+      padding: 24px 28px 0 0;
+      border-right: 1px solid rgba(255,255,255,.13);
+      animation: rise-in .7s .35s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .stat:nth-child(2) { animation-delay: .48s; }
+    .stat:nth-child(3) { animation-delay: .61s; }
+    .stat:not(:first-child) { padding-left: 28px; }
+    .stat:last-child { border-right: 0; }
+    .stat strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--gold-light);
+      font-size: 30px;
+      letter-spacing: -.04em;
+    }
+    .stat span { color: rgba(255,255,255,.58); font-size: 13px; }
+
+    .section { padding: 110px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 46px;
+    }
+    .section-head h2 {
+      max-width: 610px;
+      margin: 0;
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+    .section-head p {
+      max-width: 390px;
+      margin-bottom: 4px;
+      color: rgba(255,255,255,.58);
+      line-height: 1.7;
+    }
+
+    .section:not(.studio-process):not(.gaming) {
+      background: #090912;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .service {
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid rgba(214,173,86,.18);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      transition: background .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+      animation: service-enter .75s cubic-bezier(.2,.8,.2,1) backwards;
+    }
+    .service::before {
+      content: "";
+      position: absolute;
+      top: -110px;
+      right: -100px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214,173,86,.18), transparent 68%);
+      opacity: .48;
+      transform: scale(.8);
+      transition: opacity .4s ease, transform .5s ease;
+      pointer-events: none;
+    }
+    .service::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -70%;
+      width: 55%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      transition: left .65s ease;
+      pointer-events: none;
+    }
+    .service:hover {
+      transform: translateY(-8px);
+      border-color: rgba(239,207,135,.62);
+      background: linear-gradient(145deg, rgba(214,173,86,.11), rgba(255,255,255,.025));
+      box-shadow: 0 22px 56px rgba(0,0,0,.24), 0 0 28px rgba(214,173,86,.08);
+    }
+    .service:hover::before { opacity: 1; transform: scale(1.15); }
+    .service:hover::after { left: 115%; }
+    .service:nth-child(2) { animation-delay: .1s; }
+    .service:nth-child(3) { animation-delay: .2s; }
+    .service:nth-child(4) { animation-delay: .3s; }
+    .service-number {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 38px;
+      padding: 8px 11px;
+      border: 1px solid rgba(214,173,86,.24);
+      border-radius: 999px;
+      background: rgba(214,173,86,.06);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .service-number::after {
+      content: "↗";
+      font-size: 18px;
+      color: var(--gold);
+      transition: transform .25s ease;
+    }
+    .service:hover .service-number::after { transform: translate(3px,-3px); }
+    .service h3 {
+      margin-bottom: 12px;
+      font-size: clamp(24px, 2.4vw, 30px);
+      letter-spacing: -.045em;
+      transition: color .25s ease, transform .25s ease;
+    }
+    .service:hover h3 { color: var(--gold-light); transform: translateX(3px); }
+    .service p {
+      max-width: 470px;
+      margin-bottom: 0;
+      color: rgba(255,255,255,.62);
+      line-height: 1.65;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .service-tags li {
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: rgba(255,255,255,.64);
+      font-size: 11px;
+      font-weight: 700;
+      transition: color .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .service:hover .service-tags li {
+      border-color: rgba(214,173,86,.26);
+      background: rgba(214,173,86,.08);
+      color: var(--gold-light);
+    }
+
+    .innovation {
+      background: #11100d;
+    }
+    .innovation-grid {
+      display: grid;
+      grid-template-columns: .84fr 1.16fr;
+      align-items: center;
+      gap: 72px;
+    }
+    .innovation-panel {
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px),
+        var(--forest);
+      background-size: 32px 32px;
+    }
+    .innovation-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #090909;
+      animation: image-breathe 18s ease-in-out infinite alternate;
+    }
+    .innovation-panel::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: 310px;
+      height: 310px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(239,207,135,.28);
+      border-radius: 50%;
+      box-shadow: 0 0 0 46px rgba(239,207,135,.04), 0 0 0 92px rgba(239,207,135,.03);
+    }
+    .innovation-copy h2 {
+      margin-bottom: 24px;
+      font-size: clamp(44px, 5vw, 68px);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+    .innovation-copy > p {
+      margin-bottom: 32px;
+      color: rgba(255,255,255,.62);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .principles { display: grid; gap: 12px; }
+    .principle {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: center;
+      min-height: 72px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      transition: background .25s ease, padding-left .25s ease;
+      animation: fade-in .65s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .principle:nth-child(2) { animation-delay: .12s; }
+    .principle:nth-child(3) { animation-delay: .24s; }
+    .principle:hover { padding-left: 20px; background: rgba(214,173,86,.06); }
+    .principle-badge {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold-light);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .principle strong { display: block; margin-bottom: 3px; }
+    .principle span { color: rgba(255,255,255,.52); font-size: 13px; }
+
+    .studio-process {
+      color: white;
+      background: radial-gradient(ellipse at 10% 40%, rgba(167,139,250,.1), transparent 34%), #0d0c16;
+    }
+    .studio-process .section-head p { color: rgba(255,255,255,.62); }
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(239,207,135,.22);
+      border-bottom: 1px solid rgba(239,207,135,.22);
+    }
+    .delivery-step {
+      min-height: 250px;
+      padding: 28px 26px;
+      border-right: 1px solid rgba(239,207,135,.22);
+      transition: background .25s ease, transform .25s ease;
+      animation: fade-in .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .delivery-step:nth-child(2) { animation-delay: .12s; }
+    .delivery-step:nth-child(3) { animation-delay: .24s; }
+    .delivery-step:nth-child(4) { animation-delay: .36s; }
+    .delivery-step:hover { transform: translateY(-5px); background: rgba(214,173,86,.05); }
+    .delivery-step span { transition: letter-spacing .25s ease; }
+    .delivery-step:hover span { letter-spacing: .2em; }
+    .delivery-step:last-child { border-right: 0; }
+    .delivery-step span {
+      display: block;
+      margin-bottom: 58px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .12em;
+    }
+    .delivery-step h3 {
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+    .delivery-step p {
+      color: rgba(255,255,255,.58);
+      line-height: 1.65;
+    }
+    .delivery-step .step-icon {
+      display: block;
+      width: fit-content;
+      margin: 0 0 18px;
+      color: #b8edff;
+      font-size: 24px;
+    }
+
+    .gaming {
+      color: #effcff;
+      background:
+        radial-gradient(circle at 78% 50%, rgba(52,190,255,.18), transparent 28%),
+        radial-gradient(circle at 20% 85%, rgba(167,139,250,.12), transparent 32%),
+        linear-gradient(135deg, #070a12 0%, #0b1321 70%, #10192a 100%);
+    }
+    .gaming-grid {
+      display: grid;
+      grid-template-columns: 1fr .78fr;
+      align-items: center;
+      gap: 70px;
+    }
+    .gaming-copy h2 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: .92;
+      letter-spacing: -.065em;
+    }
+    .gaming-copy h2 span {
+      color: #54cfff;
+      text-shadow: 0 0 28px rgba(84,207,255,.38);
+      animation: neon-breathe 3s ease-in-out infinite alternate;
+    }
+    .gaming-copy p {
+      max-width: 620px;
+      color: rgba(220,248,255,.68);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .game-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 26px 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+    .game-tags li {
+      padding: 9px 12px;
+      border: 1px solid rgba(84,207,255,.22);
+      border-radius: 999px;
+      background: rgba(84,207,255,.06);
+      color: rgba(220,248,255,.78);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .coming-soon {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(84,207,255,.55);
+      border-radius: 999px;
+      color: #54cfff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(84,207,255,.12);
+      animation: neon-pulse 3s ease-in-out infinite;
+    }
+    .game-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(84,207,255,.28);
+      border-radius: 999px;
+      color: rgba(220,248,255,.68);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .game-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #54cfff;
+      box-shadow: 0 0 14px #54cfff;
+      animation: neon-pulse 2s ease-in-out infinite;
+    }
+    .gaming-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .download-button {
+      position: relative;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 18px;
+      border: 1px solid rgba(84,207,255,.42);
+      border-radius: 10px;
+      background: #13212a;
+      color: #9ab5bf;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 0 10px rgba(84,207,255,.08);
+      animation: download-flicker 3.2s ease-in-out infinite;
+    }
+    .download-button:hover { background: #172832; }
+    .itch-icon {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      fill: currentColor;
+    }
+    .gaming-mark {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(84,207,255,.28);
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(84,207,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(84,207,255,.07) 1px, transparent 1px),
+        #04090d;
+      background-size: 28px 28px;
+      box-shadow: inset 0 0 80px rgba(84,207,255,.05), 0 24px 80px rgba(0,0,0,.28);
+      animation: gaming-glow 4s ease-in-out infinite alternate;
+    }
+    .gaming-mark img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .gaming-mark:hover img { transform: scale(1.035); }
+    .game-icon-title {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 14px;
+      left: 16px;
+      padding: 14px 18px;
+      border: 1px solid rgba(84,207,255,.32);
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(2,7,10,.92), rgba(2,7,10,.56));
+      color: #effcff;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 900;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(84,207,255,.5);
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .gaming-mark::before, .gaming-mark::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(84,207,255,.24);
+      transform: rotate(45deg);
+      animation: ring-turn 32s linear infinite;
+    }
+    .gaming-mark::after {
+      width: 180px;
+      height: 180px;
+      border-color: rgba(84,207,255,.42);
+      animation-direction: reverse;
+      animation-duration: 24s;
+    }
+    .cta {
+      padding: 20px 0 32px;
+      background: #090912;
+    }
+    .cta-box {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 36px;
+      padding: 36px 42px;
+      border-radius: 18px;
+      background: linear-gradient(125deg, #a78bfa, #c0aaff 56%, #81dfff);
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+    }
+    .cta-box h2 {
+      max-width: 670px;
+      margin: 0 0 12px;
+      font-size: clamp(36px, 4.5vw, 58px);
+      line-height: .95;
+      letter-spacing: -.06em;
+    }
+    .cta-lead {
+      max-width: 610px;
+      margin: 0;
+      color: rgba(17,16,13,.72);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .contact-details {
+      display: grid;
+      gap: 8px;
+    }
+    .contact-card {
+      display: block;
+      padding: 10px 14px;
+      border: 1px solid rgba(17,16,13,.18);
+      border-radius: 14px;
+      background: rgba(255,255,255,.14);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .contact-card:hover {
+      transform: translateX(4px);
+      background: rgba(255,255,255,.3);
+      box-shadow: 0 8px 20px rgba(17,16,13,.1);
+    }
+    .contact-card span {
+      display: block;
+      margin-bottom: 3px;
+      color: rgba(17,16,13,.62);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .contact-card strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: -.02em;
+    }
+    .cta-box .button { background: var(--ink); color: white; }
+    .footer-inner { color: rgba(255,255,255,.5); }
+
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .service:nth-child(2).reveal, .delivery-step:nth-child(2).reveal { transition-delay: .08s; }
+    .service:nth-child(3).reveal, .delivery-step:nth-child(3).reveal { transition-delay: .16s; }
+    .service:nth-child(4).reveal, .delivery-step:nth-child(4).reveal { transition-delay: .24s; }
+
+    footer {
+      padding: 28px 0 38px;
+      color: rgba(255,255,255,.58);
+      background: #11100d;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #6e817c;
+      font-size: 13px;
+    }
+    footer .brand { color: white; }
+
+    @keyframes nav-arrive {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes service-enter {
+      from { opacity: 0; transform: translateY(24px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(18px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes frame-glow {
+      from { box-shadow: 0 0 0 rgba(214,173,86,0); }
+      to { box-shadow: 0 0 42px rgba(214,173,86,.18); }
+    }
+    @keyframes image-breathe {
+      from { filter: brightness(.92); }
+      to { filter: brightness(1.08); }
+    }
+    @keyframes neon-breathe {
+      from { text-shadow: 0 0 16px rgba(84,207,255,.2); }
+      to { text-shadow: 0 0 34px rgba(84,207,255,.72); }
+    }
+    @keyframes neon-pulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(84,207,255,.1); }
+      50% { box-shadow: 0 0 28px rgba(84,207,255,.32); }
+    }
+    @keyframes download-flicker {
+      0%, 100% { opacity: .68; box-shadow: 0 0 8px rgba(84,207,255,.06); }
+      47% { opacity: .74; }
+      50% { opacity: .55; box-shadow: 0 0 2px rgba(84,207,255,.03); }
+      54% { opacity: .72; }
+    }
+    @keyframes gaming-glow {
+      from { box-shadow: inset 0 0 55px rgba(84,207,255,.03), 0 24px 80px rgba(0,0,0,.24); }
+      to { box-shadow: inset 0 0 100px rgba(84,207,255,.12), 0 24px 80px rgba(0,0,0,.34); }
+    }
+    @keyframes ring-turn {
+      from { transform: rotate(45deg); }
+      to { transform: rotate(405deg); }
+    }
+    @keyframes title-hover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes progress-intro {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes label-float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid, .innovation-grid { grid-template-columns: 1fr; }
+      .orbital { width: 380px; margin-top: 20px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 20px; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .delivery-grid { grid-template-columns: repeat(2, 1fr); }
+      .delivery-step:nth-child(2n) { border-right: 0; }
+      .delivery-step:nth-child(-n+2) { border-bottom: 1px solid rgba(239,207,135,.22); }
+      .innovation-panel { min-height: 430px; }
+      .gaming-grid { grid-template-columns: 1fr; }
+      .cta-box { display: block; }
+      .cta-box { grid-template-columns: 1fr; }
+      .cta-box .button { margin-top: 28px; }
+    }
+
+    @media (max-width: 620px) {
+      .shell, .nav { width: calc(100% - 28px); }
+      .nav { top: 10px; }
+      .nav-cta { padding: 12px 14px; }
+      .hero { padding-top: 150px; }
+      h1 { font-size: 58px; }
+      .hero-copy { font-size: 16px; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+      .orbital { width: 310px; }
+      .core { inset: 120px; font-size: 34px; }
+      .node { width: 66px; height: 66px; font-size: 21px; }
+      .node-a { left: 122px; }
+      .node-b { right: -8px; top: 150px; }
+      .node-c { left: 58px; }
+      .node-d { left: -10px; bottom: 82px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat, .stat:not(:first-child) { padding: 18px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.13); }
+      .services { grid-template-columns: 1fr; }
+      .service { min-height: 0; padding: 26px; }
+      .delivery-grid { grid-template-columns: 1fr; }
+      .delivery-step, .delivery-step:nth-child(2n), .delivery-step:nth-child(-n+2) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(239,207,135,.22);
+      }
+      .delivery-step:last-child { border-bottom: 0; }
+      .section { padding: 76px 0; }
+      .innovation-grid { gap: 42px; }
+      .innovation-panel { min-height: 360px; }
+      .cta-box { padding: 28px 22px; gap: 20px; }
+      .footer-inner { align-items: flex-start; gap: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Beynor Corporation home">
+      <span class="brand-mark"><img src="Beynor-Corporation.png" alt=""></span>
+      <span>Beynor</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#services">What we make</a>
+      <a href="#studio-process">Our process</a>
+      <a href="#gaming">Games</a>
+      <a href="#innovation">Ideas</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Independent games & software studio</span>
+            <h1>Play with ideas.<br><em>Build what’s next.</em></h1>
+            <p class="hero-copy">Beynor Corporation creates original games and thoughtful software experiences—bringing imaginative worlds and useful ideas to life through technology.</p>
+            <div class="actions">
+              <a class="button button-primary" href="#gaming">Explore our game <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#services">Discover the studio</a>
+            </div>
+          </div>
+
+          <div class="orbital" aria-label="Beynor creative technology artwork">
+            <img class="orbital-image" src="Beynor-Corporation.png" alt="Beynor Corporation brand artwork">
+            <span class="orbital-label orbital-label-one">Games · Worlds · Stories</span>
+            <span class="orbital-label orbital-label-two">Ideas into experiences</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>Game making</strong><span>Worlds made to be explored</span></div>
+          <div class="stat"><strong>Fresh thinking</strong><span>Software with a point of view</span></div>
+          <div class="stat"><strong>Curiosity first</strong><span>Small ideas, big possibilities</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What we make</span>
+            <h2>Good ideas deserve to be played with.</h2>
+          </div>
+          <p>We bring story, design, and technology together to make memorable games and useful digital experiences.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-number">01</div>
+            <h3>Game development</h3>
+            <p>Original interactive worlds shaped around atmosphere, play, and the details that keep a story with you.</p>
+            <ul class="service-tags" aria-label="Game development focus">
+              <li>Game design</li><li>Interactive worlds</li><li>Storytelling</li>
+            </ul>
+          </article>
+          <article class="service reveal">
+            <div class="service-number">02</div>
+            <h3>Software products</h3>
+            <p>From a first sketch to a finished release, we turn practical problems into clear, considered digital tools.</p>
+            <ul class="service-tags" aria-label="Software product focus">
+              <li>Web apps</li><li>Prototypes</li><li>Digital tools</li>
+            </ul>
+          </article>
+          <article class="service reveal">
+            <div class="service-number">03</div>
+            <h3>Interactive experiences</h3>
+            <p>Playful, intuitive interfaces that invite people in and make technology feel natural to use.</p>
+            <ul class="service-tags" aria-label="Interactive experience focus">
+              <li>Experience design</li><li>Motion</li><li>Accessibility</li>
+            </ul>
+          </article>
+          <article class="service reveal">
+            <div class="service-number">04</div>
+            <h3>Creative technology</h3>
+            <p>We experiment with emerging tools and new ways to make software more expressive, useful, and surprising.</p>
+            <ul class="service-tags" aria-label="Creative technology focus">
+              <li>Rapid experiments</li><li>AI concepts</li><li>New ideas</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-process" id="studio-process">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">From spark to release</span>
+            <h2>Make the next idea real.</h2>
+          </div>
+          <p>A flexible, hands-on process keeps the best ideas moving—from a rough sketch to something people can experience.</p>
+        </div>
+        <div class="delivery-grid">
+          <article class="delivery-step reveal">
+            <span>01 / ALIGN</span>
+            <span class="step-icon" aria-hidden="true">✳</span>
+            <h3>Find the spark</h3>
+            <p>We explore the idea, the audience, and what would make the experience worth creating.</p>
+          </article>
+          <article class="delivery-step reveal">
+            <span>02 / EXPLORE</span>
+            <span class="step-icon" aria-hidden="true">⌘</span>
+            <h3>Play with possibilities</h3>
+            <p>We sketch, prototype, and test the most promising directions before committing to one.</p>
+          </article>
+          <article class="delivery-step reveal">
+            <span>03 / CREATE</span>
+            <span class="step-icon" aria-hidden="true">✦</span>
+            <h3>Build the experience</h3>
+            <p>Art, interaction, and software come together in focused cycles with room to refine the details.</p>
+          </article>
+          <article class="delivery-step reveal">
+            <span>04 / SHARE</span>
+            <span class="step-icon" aria-hidden="true">↗</span>
+            <h3>Launch & learn</h3>
+            <p>We put the finished work into people’s hands and use what we learn to shape what comes next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gaming" id="gaming">
+      <div class="shell gaming-grid">
+        <div class="gaming-copy">
+          <span class="eyebrow" style="color:#54cfff">Beynor Gaming</span>
+          <h2>The Last <span>Bell</span></h2>
+          <p>A horror game set in an eerie, abandoned school. Explore its shadowy halls, uncover the stories left behind, and listen for the sound that means you are not alone.</p>
+          <ul class="game-tags" aria-label="Game features">
+            <li>Atmospheric horror</li><li>Explore after dark</li><li>Uncover the mystery</li>
+          </ul>
+          <div class="gaming-actions">
+            <span class="game-status">In development</span>
+            <a class="button button-secondary" href="#contact">Follow the story <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="gaming-mark">
+          <img src="The-Last-Bell-Icon.png" alt="The Last Bell horror game: a shadowy figure with glowing eyes in a dark hallway">
+          <span class="game-icon-title">The Last Bell</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section innovation" id="innovation">
+      <div class="shell innovation-grid">
+        <div class="innovation-panel">
+          <img class="innovation-image" src="Beynor-Corporation.png" alt="Beynor Corporation skyline brand artwork">
+        </div>
+        <div class="innovation-copy">
+          <span class="eyebrow">Software & imagination</span>
+          <h2>Innovation starts with curiosity.</h2>
+          <p>We like technology best when it opens a new door. Beynor explores fresh ideas, makes useful software, and finds unexpected ways to bring digital experiences to life.</p>
+          <div class="principles">
+            <div class="principle">
+              <span class="principle-badge">01</span>
+              <div><strong>Start with people</strong><span>Make it matter before making it bigger</span></div>
+            </div>
+            <div class="principle">
+              <span class="principle-badge">02</span>
+              <div><strong>Stay curious</strong><span>Try ideas, learn, and keep improving</span></div>
+            </div>
+            <div class="principle">
+              <span class="principle-badge">03</span>
+              <div><strong>Make it delightful</strong><span>Care about the details people feel</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="shell">
+        <div class="cta-box">
+          <div>
+            <h2>Have a good idea?<br>Let’s make it real.</h2>
+            <p class="cta-lead">Tell us what you’re imagining—an original game, a new software product, or an experiment that doesn’t fit in a box. We’d love to hear about it.</p>
+          </div>
+          <div class="contact-details">
+            <a class="contact-card" href="mailto:beynor.corporate@gmail.com">
+              <span>Start a conversation</span>
+              <strong>beynor.corporate@gmail.com ↗</strong>
+            </a>
+            <div class="contact-card">
+              <span>Our studio</span>
+              <strong>Games · Software · New ideas</strong>
+            </div>
+            <div class="contact-card">
+              <span>Currently creating</span>
+              <strong>The Last Bell and what comes next</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark"><img src="Beynor-Corporation.png" alt=""></span><span>Beynor Corporation</span></a>
+      <span>© 2026 Beynor Corporation</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var progressBar = document.querySelector(".progress-track");
+      var progressFill = document.querySelector(".progress-fill");
+      var progressValue = document.getElementById("game-progress-value");
+      var startDay = Date.UTC(2026, 10, 30);
+      var millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+      function updateProgress() {
+        var now = new Date();
+        var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        var elapsedDays = Math.max(0, Math.floor((today - startDay) / millisecondsPerDay));
+        var percentage = Math.min(100, 40 + elapsedDays * 2);
+
+        progressFill.style.width = percentage + "%";
+        progressBar.setAttribute("aria-valuenow", String(percentage));
+        progressValue.textContent = percentage + "%";
+      }
+
+      function updateAtNextMidnight() {
+        var now = new Date();
+        var nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        window.setTimeout(function () {
+          updateProgress();
+          updateAtNextMidnight();
+        }, nextMidnight.getTime() - now.getTime());
+      }
+
+      updateProgress();
+      updateAtNextMidnight();
+    }());
+  </script>
+</body>
+</html>
